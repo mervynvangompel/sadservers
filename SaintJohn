@@ -1,0 +1,23 @@
+# Follow the logfile
+tail -f /var/log/bad.log
+
+# Find which process has the logfile open for writing
+lsof /var/log/bad.log
+
+# Example output
+# COMMAND   PID  USER   FD
+# badlog.py 603 admin   3w
+
+# Investigate the process
+ps -fp 603
+# or
+ps -p 603 -o pid,ppid,user,args
+
+# Stop the process
+kill 603
+
+# If it doesn't stop gracefully
+kill -9 603
+
+# Verify it is gone
+ps -p 603
